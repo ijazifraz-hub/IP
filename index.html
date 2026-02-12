@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Priya ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  text-align:center;
+  background: linear-gradient(-45deg,#ff7eb3,#ff758c,#6a11cb,#2575fc);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(14px);
+  border-radius:28px;
+  padding:25px;
+  width:90%;
+  max-width:520px;
+  margin:30px auto;
+  box-shadow:0 20px 45px rgba(0,0,0,.3);
+}
+
+.page{display:none;}
+.active{display:block;}
+
+button{
+  border:none;
+  padding:14px 24px;
+  border-radius:16px;
+  font-size:20px;
+  margin:10px;
+  cursor:pointer;
+}
+
+#yesBtn{background:#ff4d6d;color:white;}
+#noBtn{background:#777;color:white;position:relative;}
+
+img{
+  width:220px;
+  border-radius:12px;
+  margin:10px;
+  cursor:pointer;
+}
+
+/* polaroids */
+.polaroid{
+  background:white;
+  color:black;
+  padding:10px;
+  width:140px;
+  display:inline-block;
+  margin:10px;
+}
+
+/* zoom overlay */
+#overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+#overlay img{max-width:80%;}
+
+/* confetti */
+.confetti{
+position:fixed;
+width:8px;
+height:8px;
+top:-10px;
+animation:fall linear forwards;
+}
+@keyframes fall{to{transform:translateY(110vh);}}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="dandelions.mp3">
+</audio>
+
+<div id="overlay" onclick="hideZoom()">
+<img id="zoomImg">
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<div class="card">
+<h1>Hi Priya 💖</h1>
+There is Something here that needs your attention<br>
+<p>-From Ijaz</p>
+<button onclick="next(2)">Open</button>
+</div>
+</div>
+
+<!-- PAGE 2 TIMELINE -->
+<div id="page2" class="page">
+<div class="card">
+<h2>Feb 03</h2>
+<p>
+Feb 3, 2021<br>
+Group call → I sent "Hi"<br>
+And everything started ❤️
+</p>
+<button onclick="next(3)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 3 LOVE LINES -->
+<div id="page3" class="page">
+<div class="card">
+<h2>Little Things I Love</h2>
+<p>
+Your smile<br>
+Your voice<br>
+Your Lips<br>
+Your Bluss<br>
+And You <br><br>
+You Are My Everything Today
+
+</p>
+<button onclick="next(4)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 4 PANDA -->
+<div id="page4" class="page">
+<div class="card">
+<h2>🐼</h2>
+<p>Like pandas, life feels peaceful with you.</p>
+<button onclick="next(5)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 5 KITTEN -->
+<div id="page5" class="page">
+<div class="card">
+<h2>🐱</h2>
+<p>Like the kitten goes behind the Cat, I want to come behind you wherever you Go.</p>
+<button onclick="next(6)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 6 MEMORIES -->
+<div id="page6" class="page">
+<div class="card">
+<h2>Our Memories 📸</h2>
+
+<div class="polaroid">
+<img src="photo1.jpg" onclick="zoom(this.src)">
+<p></p>
+</div>
+
+<div class="polaroid">
+<img src="photo2.jpg" onclick="zoom(this.src)">
+<p></p>
+</div>
+
+<div class="polaroid">
+<img src="photo3.jpg" onclick="zoom(this.src)">
+<p></p>
+</div>
+
+<button onclick="next(7)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 7 MESSAGE -->
+<div id="page7" class="page">
+<div class="card">
+<p>
+It's our 5th Valentine's Day together.<br><br>
+I know I wasn't always the one you deserved,
+but I want to become that person.
+</p>
+<button onclick="next(8)">Next</button>
+</div>
+</div>
+
+<!-- PAGE 8 QUESTION -->
+<div id="page8" class="page">
+<div class="card">
+<h2>Be my Valentine? And give me the chance to become the person you deserve! </h2>
+<button id="yesBtn" onclick="yesClicked()">Yes</button>
+<button id="noBtn">No</button>
+</div>
+</div>
+
+<!-- PAGE 9 FINAL -->
+<div id="page9" class="page">
+<div class="card">
+<h2>Love you forever ❤️</h2>
+<p>Thanks for being mine, Priya</p>
+</div>
+</div>
+
+<script>
+let yesSize=20;
+const noBtn=document.getElementById("noBtn");
+
+function next(p){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById("page"+p).classList.add("active");
+}
+
+/* run-away button */
+document.addEventListener("mousemove",(e)=>{
+if(document.getElementById("page8").classList.contains("active")){
+let rect=noBtn.getBoundingClientRect();
+let d=Math.hypot(e.clientX-rect.left,e.clientY-rect.top);
+if(d<100){
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*250+"px";
+noBtn.style.top=Math.random()*200+"px";
+yesSize+=3;
+document.getElementById("yesBtn").style.fontSize=yesSize+"px";
+}
+}
+});
+
+function yesClicked(){
+confetti();
+next(9);
+}
+
+/* confetti */
+function confetti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+c.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+/* zoom */
+function zoom(src){
+overlay.style.display="flex";
+zoomImg.src=src;
+}
+function hideZoom(){
+overlay.style.display="none";
+}
+
+/* music */
+document.body.addEventListener("click",()=>{
+music.play();
+},{once:true});
+</script>
+
+</body>
+</html>
